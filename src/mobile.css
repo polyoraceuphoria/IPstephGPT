@@ -1,0 +1,339 @@
+.valhalla-mobile-nav,
+.valhalla-mobile-overlay {
+  display: none;
+}
+
+@media (max-width: 760px), (max-width: 950px) and (max-height: 520px) and (pointer: coarse) {
+  :root {
+    --valhalla-mobile-inset: 14px;
+    --valhalla-mobile-nav-height: 56px;
+  }
+
+  html {
+    scroll-padding-block: 12px calc(var(--valhalla-mobile-nav-height) + env(safe-area-inset-bottom, 0px) + 12px);
+  }
+
+  .valhalla-app .shell {
+    display: block;
+    min-height: 100dvh;
+  }
+
+  .valhalla-app .shell > aside {
+    display: flex;
+    position: static;
+    height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s1);
+    padding-block: calc(var(--s3) + env(safe-area-inset-top, 0px)) var(--s3);
+    padding-inline: max(var(--valhalla-mobile-inset), env(safe-area-inset-left, 0px)) max(var(--valhalla-mobile-inset), env(safe-area-inset-right, 0px));
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .valhalla-app .shell > aside .brand,
+  .valhalla-app .shell > aside .brand-sub {
+    margin: 0;
+  }
+
+  .valhalla-app .shell > aside .brand-sub {
+    letter-spacing: var(--ls-label);
+  }
+
+  .valhalla-app .shell > aside > nav,
+  .valhalla-app .shell > aside .side-foot {
+    display: none;
+  }
+
+  .valhalla-app .shell > main {
+    min-inline-size: 0;
+    padding-block: var(--s3) calc(var(--valhalla-mobile-nav-height) + env(safe-area-inset-bottom, 0px) + var(--s5));
+    padding-inline: max(var(--valhalla-mobile-inset), env(safe-area-inset-left, 0px)) max(var(--valhalla-mobile-inset), env(safe-area-inset-right, 0px));
+  }
+
+  .valhalla-app .workspace-top {
+    gap: var(--s2);
+    margin-bottom: var(--s3);
+  }
+
+  .valhalla-app .workspace-top .crumbs {
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .valhalla-app .workspace-top .btn {
+    flex-shrink: 0;
+  }
+
+  .valhalla-app .workspace-top kbd {
+    display: none;
+  }
+
+  .valhalla-app :is(.grid2, .operations-grid, .cyclone-fields, .stack) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .valhalla-app :is(.grid2, .operations-grid) > * {
+    min-inline-size: 0;
+  }
+
+  .valhalla-app .panel {
+    padding: var(--s4);
+  }
+
+  .valhalla-app .panel .band > div {
+    min-width: 0;
+    padding: var(--s3);
+  }
+
+  .valhalla-app .band .k {
+    overflow-wrap: anywhere;
+  }
+
+  .valhalla-app .page-actions {
+    flex-direction: column;
+    gap: var(--s2);
+  }
+
+  .valhalla-app :is(.between, .formfoot, .pagination) {
+    flex-wrap: wrap;
+  }
+
+  .valhalla-app .formfoot .savenote {
+    flex-basis: 100%;
+  }
+
+  .valhalla-app .formfoot .spacer {
+    flex: 1 1 0;
+  }
+
+  .valhalla-app .enttabs {
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    max-inline-size: 100%;
+  }
+
+  .valhalla-app .enttabs button {
+    min-block-size: 44px;
+    flex-shrink: 0;
+  }
+
+  .valhalla-app .tblwrap {
+    max-inline-size: 100%;
+    overflow-x: auto;
+  }
+
+  .valhalla-app .tblwrap table.ent {
+    min-inline-size: 500px;
+  }
+
+  .valhalla-app .tblwrap[aria-label="Claim limitation chart"] table.ent {
+    min-inline-size: 620px;
+  }
+
+  .valhalla-app .tblwrap table.ent :is(th, td) {
+    padding-inline: 10px;
+  }
+
+  .valhalla-app .pill {
+    max-inline-size: 100%;
+    white-space: normal;
+  }
+
+  .valhalla-app :is(.queue-row, .result-row) {
+    min-block-size: 52px;
+  }
+
+  .valhalla-app .result-row {
+    gap: var(--s2);
+  }
+
+  .valhalla-app .result-row > .record-id {
+    flex: 0 1 30%;
+    min-width: 0;
+  }
+
+  .valhalla-app .inspector {
+    scroll-margin-block-start: var(--s3);
+    overflow-wrap: anywhere;
+  }
+
+  .valhalla-app :is(button.btn, .copy button, .sortbtn, .check, .toggle, .record-link),
+  .ent-scrim :is(button.btn, .check, .toggle, .dialog header .x) {
+    min-block-size: 44px;
+  }
+
+  .valhalla-app .record-link {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .valhalla-app :is(.check, .toggle),
+  .ent-scrim :is(.check, .toggle) {
+    align-items: center;
+  }
+
+  .valhalla-app .tblwrap .check {
+    min-inline-size: 44px;
+    justify-content: center;
+  }
+
+  .valhalla-app .field :is(input, select, textarea),
+  .ent-scrim .field :is(input, select, textarea) {
+    font-size: 16px;
+    min-inline-size: 0;
+  }
+
+  .valhalla-app .field :is(input, select),
+  .ent-scrim .field :is(input, select) {
+    min-block-size: 44px;
+  }
+
+  #root .ent-scrim {
+    padding: max(var(--s2), env(safe-area-inset-top, 0px)) max(var(--s2), env(safe-area-inset-right, 0px)) max(var(--s2), env(safe-area-inset-bottom, 0px)) max(var(--s2), env(safe-area-inset-left, 0px));
+  }
+
+  .ent-scrim .dialog {
+    inline-size: min(520px, 100%);
+    max-block-size: min(92vh, calc(var(--valhalla-keyboard-height, 100dvh) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - var(--s4)));
+  }
+
+  [data-valhalla-keyboard="open"] #root .ent-scrim {
+    top: var(--valhalla-keyboard-top);
+    bottom: auto;
+    height: var(--valhalla-keyboard-height);
+  }
+
+  .ent-scrim .dialog :is(header, footer) {
+    flex-shrink: 0;
+    padding: var(--s2) var(--s4);
+  }
+
+  .ent-scrim .dialog header .x {
+    min-inline-size: 44px;
+  }
+
+  .ent-scrim .dialog .body {
+    min-block-size: 0;
+    padding: var(--s4);
+  }
+
+  .ent-scrim .dialog footer {
+    flex-wrap: wrap;
+  }
+
+  .valhalla-mobile-nav {
+    position: fixed;
+    z-index: calc(var(--z-modal) - 1);
+    inset-inline: 0;
+    inset-block-end: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+    padding-block-end: env(safe-area-inset-bottom, 0px);
+    border-top: 1px solid var(--line-s);
+    background: var(--surface);
+  }
+
+  .valhalla-mobile-nav[hidden] {
+    display: none;
+  }
+
+  .valhalla-mobile-nav button {
+    display: grid;
+    grid-template-rows: 23px auto;
+    justify-items: center;
+    align-content: center;
+    gap: var(--s1);
+    min-width: 0;
+    min-block-size: var(--valhalla-mobile-nav-height);
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font: var(--fw-medium) 10px/1.2 var(--sans);
+    padding: var(--s1) 2px;
+    touch-action: manipulation;
+  }
+
+  .valhalla-mobile-nav button:is([aria-current="page"], [data-active="true"], [aria-expanded="true"]) {
+    color: var(--green-b);
+    background: var(--green-dim);
+    box-shadow: inset 0 2px var(--green);
+  }
+
+  .valhalla-mobile-nav button[data-destination="cyclone"] {
+    font-size: clamp(8.5px, 2.5vw, 10px);
+    white-space: nowrap;
+  }
+
+  .valhalla-mobile-nav button:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: -3px;
+  }
+
+  .valhalla-mobile-overlay {
+    display: block;
+  }
+
+  #root .valhalla-mobile-overlay .ent-scrim {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .valhalla-mobile-overlay .dialog {
+    inline-size: 100%;
+    max-block-size: calc(100dvh - env(safe-area-inset-top, 0px) - 10px);
+    padding-block-end: env(safe-area-inset-bottom, 0px);
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+
+  .valhalla-mobile-overlay .dialog :is(header, .body) {
+    padding-inline: max(var(--s4), env(safe-area-inset-left, 0px)) max(var(--s4), env(safe-area-inset-right, 0px));
+  }
+
+  .valhalla-mobile-menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s2);
+  }
+
+  .valhalla-mobile-menu button.btn {
+    display: flex;
+    min-block-size: 48px;
+    min-inline-size: 0;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--s2);
+    white-space: normal;
+    text-align: left;
+  }
+
+  .valhalla-mobile-menu button.btn svg {
+    flex: 0 0 auto;
+  }
+
+  .valhalla-mobile-menu [aria-current="page"] {
+    border-color: var(--green);
+    color: var(--green-b);
+    background: var(--green-dim);
+  }
+
+  .valhalla-mobile-actions {
+    margin-top: var(--s4);
+    padding-top: var(--s4);
+    border-top: 1px solid var(--line);
+  }
+
+  .valhalla-notifications .toasts {
+    inset-inline: max(var(--s2), env(safe-area-inset-left, 0px)) max(var(--s2), env(safe-area-inset-right, 0px));
+    bottom: calc(var(--valhalla-mobile-nav-height) + env(safe-area-inset-bottom, 0px) + var(--s2));
+    width: auto;
+  }
+}
+
+@media print {
+  .valhalla-mobile-nav,
+  .valhalla-mobile-overlay {
+    display: none !important;
+  }
+}
