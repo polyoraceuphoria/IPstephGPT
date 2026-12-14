@@ -2,6 +2,8 @@
 
 IPStephGPT is a patent investigation workbench. Scan public software and patent sources, attach dated evidence to claim charts in LOLgotchaLOL, and prepare a case packet for patent counsel.
 
+The [artwork guide](artwork/README.md) links to the approved Stephanie illustration, social card, app icons, and earlier concepts.
+
 ## Run
 
 Use Node.js 24. Install dependencies with `npm ci`. Run `npm run dev` for development or `npm run build` followed by `npm start` for a built app. The default port is 3000. The production server accepts `PORT`.
@@ -25,7 +27,7 @@ Set `VITE_VALHALLA_PUBLIC_URL` to the HTTPS origin with no trailing slash before
 
 ## Production hosting
 
-For a persistent deployment, connect the private repository to a Railway Node service. Use `npm ci && npm run build` for the build and `npm start` to start the service. Keep one instance running and attach a volume at `/data`. Set `VALHALLA_WATCH_FILE=/data/watches.json` so watches survive restarts. Railway supplies `PORT`.
+For a persistent deployment, connect this repository to a Railway Node service. Use `npm ci && npm run build` for the build and `npm start` to start the service. Keep one instance running and attach a volume at `/data`. Set `VALHALLA_WATCH_FILE=/data/watches.json` so watches survive restarts. Railway supplies `PORT`.
 
 Set `VITE_VALHALLA_PUBLIC_URL` during the build to the final HTTPS origin. Put authenticated access in front of the case and watch workspace before making the service reachable to others. A separate public landing page can carry the social card. Cases and evidence currently use browser storage scoped to the app’s origin.
 
